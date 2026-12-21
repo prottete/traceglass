@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'">
+<title>Traceglass · Sign-in investigation</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<nav><strong>Traceglass</strong><span class="tag" id="dataset"></span></nav>
+<div class="row">
+  <div><h1>Sign-in review</h1><p id="stats"></p></div>
+  <div class="actions"><button id="reset">Load demo</button><button id="open" class="primary">＋ Open JSONL</button><input hidden id="file" type="file" accept=".jsonl,.ndjson,.txt"></div>
+</div>
+<section>
+  <div class="row"><h2>Activity over time</h2><small>UTC &nbsp; / &nbsp; <span class="amber">Denied</span> · <span class="tag">Accepted</span> · Other</small></div>
+  <canvas width="1500" height="132" aria-label="Stacked event counts over 60 equal time intervals"></canvas>
+  <div class="row"><small id="start"></small><small id="end"></small></div>
+  <div class="rules">
+    <label>Minimum denials <output id="minCount">3</output><input id="threshold" type="range" min="2" max="10" value="3"></label>
+    <label>Look back <output id="minutes">5 min</output><input id="window" type="range" min="1" max="15" value="5"></label>
+    <div><small>Matched</small><h2 id="total"></h2></div>
+    <div><small>Reviewed</small><h2 id="done"></h2></div>
+  </div>
+  <p>Flag an accepted sign-in after repeated denials on the account. Check the same device for exports or role changes in the next ten minutes.</p>
+</section>
+<div id="notice" role="status"></div>
+<div class="grid">
+  <section>
+    <div class="row"><h2>Case queue</h2><button id="export">Export report ↓</button></div>
+    <input id="find" type="search" placeholder="Account or sign-in device" aria-label="Filter cases">
+    <label><input type="checkbox" id="pending"> Hide reviewed</label>
+    <div id="cases"></div>
+    <p>The report includes all matching cases with relative times. It omits names, devices and event IDs.</p>
+  </section>
+  <section id="evidence" aria-live="polite"></section>
+</div>
+<footer>In-memory only · 2 MiB limit · 10,000 events<a href="https://github.com/prottete/traceglass">Input format &amp; rules ↗</a></footer>
+</main>
+</body></html>
