@@ -6,6 +6,8 @@
 
 A local workbench for reviewing sign-in events. Change the time window, follow one account through a timeline and export a compact report without original identifiers.
 
+![Traceglass showing the synthetic case queue and the orion timeline](preview.jpg)
+
 ## A five-minute investigation
 
 The synthetic casebook has 39 distinct events and one repeated record. Start with three denials in five minutes.
